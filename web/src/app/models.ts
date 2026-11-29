@@ -207,6 +207,8 @@ export interface WirelessDevice {
   charging: boolean;
   asleep: boolean;
   connected: boolean;
+  /** 1.6: detalhe do Battery Hub em inglês, ex.: fones de ouvido "L: 80%, R: 75%" (ver battDetail). */
+  detail?: string | null;
 }
 
 export interface GpuTuningConfig {

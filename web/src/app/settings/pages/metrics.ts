@@ -188,7 +188,7 @@ interface Row {
                       <div class="lb" [id]="'bd-' + dev.key">{{ dev.name }}</div>
                       <div class="ht">
                         {{ dev.via }} ·
-                        {{ !dev.connected ? sx.battOff : dev.asleep ? sx.battAsleep : dev.percent != null ? dev.percent + '%' : (dev.levelText ?? '—') }}{{ dev.charging ? ' · ' + sx.battCharging : '' }}
+                        {{ !dev.connected ? sx.battOff : dev.asleep ? sx.battAsleep : dev.percent != null ? dev.percent + '%' : (dev.levelText ?? '—') }}{{ dev.charging ? ' · ' + sx.battCharging : '' }}{{ dev.connected && dev.detail ? ' · ' + sx.v14.battDetail(dev.detail) : '' }}
                       </div>
                     </div>
                     @if (dev.percent != null && dev.percent <= d.battery.lowPercent) {
