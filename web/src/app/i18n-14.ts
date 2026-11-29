@@ -40,6 +40,10 @@ const v14 = {
     'Quedas do PC (desligamento abrupto, tela azul, WHEA grave ou reinício do driver de vídeo) nos 7 dias antes e nos 7 dias depois da instalação. Coincidência no tempo, não prova.',
 
   searchInstalls: 'instalado instalacao recente driver programa atualizacao windows update queda causa wifi bluetooth',
+
+  // ---------------------------------------------------------------- 1.6: detalhe da bateria (fones de ouvido)
+  /** "L: 80%, R: 75%, case 40%" do Battery Hub -> "E: 80%, D: 75%, estojo 40%". */
+  battDetail: (d: string) => d.replace(/\bL\b/g, 'E').replace(/\bR\b/g, 'D').replace(/\bcase\b/gi, 'estojo'),
 };
 
 export const v14Pt = { v14 };
@@ -81,5 +85,7 @@ export const v14En: typeof v14Pt = {
       'PC crashes (abrupt shutdown, blue screen, severe WHEA or graphics driver reset) in the 7 days before and the 7 days after the install. A coincidence in time, not proof.',
 
     searchInstalls: 'installed install recent driver program update windows update crash cause wifi bluetooth',
+
+    battDetail: (d) => d,
   },
 };

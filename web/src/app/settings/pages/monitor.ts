@@ -931,7 +931,8 @@ export class MonitorPage {
       const value = pct != null ? String(Math.round(pct)) : (b.levelText ?? '—');
       return {
         key,
-        name: b.name,
+        // 1.6: fones de ouvido com cada lado ("E: 80%, D: 75%")
+        name: b.detail ? `${b.name} · ${s.v14.battDetail(b.detail)}` : b.name,
         value,
         unit: pct != null ? '%' : '',
         level: lvl,

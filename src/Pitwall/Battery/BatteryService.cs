@@ -15,7 +15,9 @@ public sealed record WirelessDevice(
     string? LevelText,
     bool Charging,
     bool Asleep,
-    bool Connected);
+    bool Connected,
+    // 1.6: detalhe do Battery Hub, em inglês ("L: 80%, R: 75%" nos fones de ouvido, "L 80%, R 75%, case 40%")
+    string? Detail = null);
 
 /// <summary>
 /// Bateria de mouse/headset/teclado/controle sem fio via Battery Hub (GPL-3.0; versão em Rust do ferloom, a partir do
@@ -130,7 +132,8 @@ public sealed partial class BatteryService : IDisposable
             var kind = Str(e, "kind");
             if (kind is not ("mouse" or "headset" or "keyboard" or "gamepad" or "phone")) kind = GuessKind(name);
             list.Add(new WirelessDevice(key, name, Str(e, "via"), kind, pct, level.Length > 0 ? level : null,
-                Bool(e, "charging"), Bool(e, "asleep"), !e.TryGetProperty("connected", out var c) || c.ValueKind != JsonValueKind.False));
+                Bool(e, "charging"), Bool(e, "asleep"), !e.TryGetProperty("connected", out var c) || c.ValueKind != JsonValueKind.False,
+                Str(e, "detail") is { Length: > 0 } detail ? detail : null));
         }
         return list;
     }

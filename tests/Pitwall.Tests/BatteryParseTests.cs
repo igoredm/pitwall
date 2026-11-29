@@ -63,6 +63,15 @@ public class BatteryParseTests
         Assert.True(list[1].Connected);
     }
 
+    [Fact]
+    public void Earbuds_Detail()
+    {
+        var d = Assert.Single(BatteryService.Parse(
+            """[{"key":"bt:x","name":"Galaxy Buds2","via":"Bluetooth","kind":"headset","percent":60,"detail":"L: 60%, R: 75%"}]"""));
+        Assert.Equal("L: 60%, R: 75%", d.Detail);
+        Assert.Null(Assert.Single(BatteryService.Parse("""[{"key":"k","name":"Mouse","kind":"mouse","detail":""}]""")).Detail);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("[]\n")]
